@@ -1,3 +1,4 @@
+import controller.Liga;
 import model.Equipo;
 import model.Jugador;
 import util.Posicion;
@@ -15,8 +16,14 @@ public class Main {
         Jugador vjunior = new Jugador(7, "Vinicius Junior",86,Posicion.DEL,45000000);
 
         Equipo rmadrid = new Equipo("Real Madrid CF", 900000000);
+        Equipo alaves = new Equipo("Alaves", 90000000);
+        Equipo fcbarcelona = new Equipo("FC Barcelona", 90000000);
+        Equipo atm = new Equipo("Atlético de Madrid", 90000000);
+        Equipo rsociedad = new Equipo("Real Sociedad", 90000000);
         Equipo psg = new Equipo("Paris Saint Germain", 850000000);
         Equipo bdortmund = new Equipo("Borussia Dortmund");
+
+        Liga laliga = new Liga("LaLiga");
 
         System.out.println("INICIA LA TEMPORADA DEL REAL MADRID");
         System.out.println("-----------------------------------");
@@ -42,6 +49,30 @@ public class Main {
         rmadrid.mostrarDatos();
         rmadrid.mostrarPlantilla();
         System.out.println();
+        System.out.println();
+        System.out.println();
+        System.out.println();
+        System.out.println();
+
+
+        psg.ficharJugador(mcucurella);
+        System.out.println();
+        bdortmund.venderJugador(mcucurella);
+        psg.venderJugador(mcucurella);
+
+        System.out.println(
+        );
+
+
+
+        laliga.inscribirEquipo(rmadrid);
+        laliga.inscribirEquipo(alaves);
+        laliga.inscribirEquipo(rsociedad);
+        laliga.inscribirEquipo(fcbarcelona);
+        laliga.inscribirEquipo(atm);
+
+        laliga.mostrarEquipos();
+
 
 
 

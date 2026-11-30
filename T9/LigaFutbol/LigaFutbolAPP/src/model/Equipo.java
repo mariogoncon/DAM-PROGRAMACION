@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.function.Predicate;
 
 
 public class Equipo {
@@ -9,7 +10,7 @@ public class Equipo {
 
     private String nombre;
     private int presupuesto, media, puntos, balancePresupuesto;
-    private ArrayList<Jugador> plantilla = new ArrayList<>();
+    private ArrayList<Jugador> plantilla = new ArrayList<>(7);
 
     public String getNombre() {
         return nombre;
@@ -86,6 +87,14 @@ public class Equipo {
     }
     //----------------MÉTODOS-----------------
 
+    public void mostrarJugadoresEstrella() {
+        for (Jugador item : plantilla) {
+            if (item.isEstrella()) {
+                item.mostrarDatos();
+            }
+        }
+    }
+
     public void mostrarDatos() {
         System.out.println("Nombre: " + this.nombre);
         System.out.println("Presupuesto: " + this.presupuesto+"€");
@@ -104,22 +113,39 @@ public class Equipo {
     }
 
     public void ficharJugador(Jugador jugador) {
-        plantilla.add(jugador);
-        calcularMedia();
-        presupuesto = presupuesto- jugador.getPrecio();
-        balancePresupuesto+=jugador.getPrecio();
-        System.out.println("El jugador " + jugador.getNombre()+" ha sido fichado por el "+this.nombre);
-        System.out.println("|------------> La operación se ha cerrado en: "+jugador.getPrecio()+"€");
-    }
+        for (Jugador item : plantilla) {
+            if (jugador.getId() == item.getId()) {
+                System.out.println(jugador.getNombre() + " ya forma parte de la plantilla");
+                return;
+            }
+        }
+            if (presupuesto >= jugador.getPrecio()) {
+                plantilla.add(jugador);
+                calcularMedia();
+                presupuesto = presupuesto - jugador.getPrecio();
+                balancePresupuesto += jugador.getPrecio();
+                System.out.println("El jugador " + jugador.getNombre() + " ha sido fichado por el " + this.nombre);
+                System.out.println("|------------> La operación se ha cerrado en: " + jugador.getPrecio() + "€");
+            } else {
+                System.out.println("El " + this.nombre + " no tiene suficiente dinero para fichar a " + jugador.getNombre());
+            }
+        }
 
     public void venderJugador(Jugador jugador) {
-        plantilla.remove(jugador);
-        calcularMedia();
-        presupuesto = presupuesto+ jugador.getPrecio();
-        balancePresupuesto-=jugador.getPrecio();
-        System.out.println("El jugador " + jugador.getNombre()+" ha sido vendido por el "+this.nombre);
-        System.out.println("|------------> La operación de venta se ha cerrado en: "+jugador.getPrecio()+"€");
+        for (Jugador item : plantilla) {
+            if (jugador.getId() == item.getId()) {
+                plantilla.remove(item);
+                calcularMedia();
+                presupuesto = presupuesto + item.getPrecio();
+                balancePresupuesto -= item.getPrecio();
+                System.out.println("El jugador " + jugador.getNombre() + " ha sido vendido por el " + this.nombre);
+                System.out.println("|------------> La operación de venta se ha cerrado en: " + jugador.getPrecio() + "€");
+                return;
+            }
+        }
+        System.out.println("El jugador " + jugador.getNombre() + " no se encuentra en la plantilla del " + this.nombre);
     }
+
 
     public void calcularMedia() {
         int suma=0;
