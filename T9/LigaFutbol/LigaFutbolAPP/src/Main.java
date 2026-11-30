@@ -72,6 +72,7 @@ public class Main {
         laliga.inscribirEquipo(atm);
 
         laliga.mostrarEquipos();
+        laliga.mostrarEquipos();
 
 
 
