@@ -1,0 +1,73 @@
+
+Hemos acabado trabajo de ArrayList, hemos visto funciones stream=Lamda (Funciones que gestionan acciones sobre la copia de un list, lista.filter() lista.map(), lista.mapToxxx, lista.ayMatch()
+Diferentes estructuras de datos:
+
+	- Arrays:
+		+: Almacenamiento conjunto, tamaño fijo, acceso sencillo (indexado)
+
+		-: Tamaño fijo,
+
+	- Listas: ArrayList
+		+: Dinámico, métodos, funcionalidades e información, no puedo guardar primitivos, stream (no modifica el original) es de fácil recorrido,
+		-: malo para cantidad alta de datos, malo en búsquedas,
+
+
+Que son las interfaces? - Buscar y estudiar
+
+
+
+Map (interfaz) -> HashMap
+-----------------------------------------------------------------
+	List -> E1,E2,E3
+		0. 1. 2.
+
+
+
+	Map -> E1, E2, E3, E4
+		K  K   K   K
+
+
+K --> En Maps, no se asocia a la posición que ocupa en la lista, si no a una clave (K)
+
+Map == Diccionarios {clave, valor}
+
+C1 -> 1234A
+map.put("1234A", new Coche())
+map.put("1234D", new Coche())
+
+[C1, C2]
+ Nº  Nº
+
+map.get("1234A") --> C2
+
+map.remove("1234A")
+
+[C2]
+ Nº
+
+
+		+: Gestion de datos, jerarquización de datos, funcionalidad, información, no puedo guardar primitivos
+		-: Cantidad de datos, difícil recorrido porque no está indexado.
+
+
+
+JSON el 70% del trabajo de programador, donde se consultan datos a una API -- Spring Boot
+
+
+
+
+mvnrepository -- Descargar librerías para código repetitivo --> Project Lombok
+
+	Descargar e introducir en el proyecto, dentro de src -> model
+	Instalar el plugin (icono de pimiento)
+	Habilitar Annotation Processors en Setting dentro del ID
+
+	@Getter
+	@Setter
+	@AllArgsConstructor
+	@NoArgsConstructor
+
+Esto hace que ahorremos líneas de código escribiendo los Getters, setters, constructores vacíos y enteros.
+Los constructores personalizados debemos escribirlos.
+
+En Main.java, si creamos un HashMap de un coche con un nBastidor, por ejemplo, y asociamos otro coche con el mismo nBastidor que el coche 1, se sobreescribe el HashMap
