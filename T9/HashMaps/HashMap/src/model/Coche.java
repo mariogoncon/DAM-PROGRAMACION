@@ -1,14 +1,12 @@
 package model;
-
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.Locale;
 
 @Getter
 @Setter
-@AllArgsConstructor
-@NoArgsConstructor
+
 
 public class Coche {
     private String marca;
@@ -18,9 +16,10 @@ public class Coche {
     private int precio;
     private int nBastidor;
 
-    public Coche(String marca, String modelo, int nBastidor, int cv, int precio) {
-        this.marca = marca;
-        this.modelo = modelo;
+    public Coche(String marca, String modelo, String color, int nBastidor, int cv, int precio) {
+        this.marca = marca.toUpperCase();
+        this.modelo = modelo.toUpperCase();
+        this.color = color.toUpperCase();
         this.nBastidor = nBastidor;
         this.cv = cv;
         this.precio = precio;
@@ -30,6 +29,11 @@ public class Coche {
         System.out.println("Marca: "+marca);
         System.out.println("Modelo: "+modelo);
         System.out.println("Color: "+color);
+        System.out.println(cv+"CV");
+        System.out.println("Nº Bastidor: "+nBastidor);
+        System.out.println("Precio: "+precio+"€");
+        System.out.println();
+
 
     }
 }

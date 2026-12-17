@@ -12,6 +12,7 @@ public class MainConcesionario {
         String marca, modelo, color;
         int bastidor, precio, cv;
         int opcion=0;
+        System.out.println("¡BIENVENIDO A NUESTRO CONCESIONARIO!");
         do {
             System.out.println();
             System.out.println("Menú Principal");
@@ -21,7 +22,7 @@ public class MainConcesionario {
             System.out.println("3. Buscar Coche");
             System.out.println("4. Mostrar coches");
             System.out.println("5. Salir");
-            System.out.print("Selecciona una opcion:");
+            System.out.print("Selecciona una opcion: ");
             System.out.println();
             opcion = sc.nextInt();
             switch (opcion) {
@@ -38,13 +39,17 @@ public class MainConcesionario {
                     precio = sc.nextInt();
                     System.out.print("Indica el bastidor del coche: ");
                     bastidor = sc.nextInt();
-                    concesionario.addCoche(new Coche(marca, modelo, cv, precio, bastidor));
+                    Coche agregado = concesionario.addCoche(new Coche(marca, modelo, color, bastidor, cv, precio));
                 }
                 case 2 -> {
                     System.out.print("Indica el número de bastidor del coche: ");
                     bastidor = sc.nextInt();
+                    concesionario.deleteCoche(bastidor);
                 }
                 case 3 -> {
+                    System.out.print("Indica el número de bastidor del coche que desea buscar: ");
+                    bastidor = sc.nextInt();
+                    concesionario.searchCoche(bastidor);
 
                 }
                 case 4 -> {
